@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rembobine · Saison 2027</title>
+<meta name="description" content="Saison Rembobine, janvier → juillet 2027 : ateliers en ligne, Dimanches Rembobine et retraites. Cuisine vivante avec Noémie, naturopathie avec Eve.">
+<meta property="og:title" content="Saison Rembobine · janvier → juillet 2027">
+<meta property="og:description" content="12 ateliers en ligne, 4 Dimanches Rembobine et 2 retraites. Face A cuisine, face B naturo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.rembobine.ca/">
+<meta property="og:image" content="https://www.rembobine.ca/images/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#21402F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2321402F'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23B099D2'%3Er%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!--
+  ==========================================================
+  RÉGLAGES À MODIFIER (Noémie, tout se change ici)
+  ==========================================================
+-->
+<script>
+  window.REMBOBINE = {
+    // Clé Web3Forms reçue par email. Tant qu'elle n'est pas là,
+    // le formulaire s'affiche mais n'envoie rien.
+    web3formsKey: "14f8e399-c65c-44f1-b937-9bf40cf0cc13",
+    // Adresse de la lettre Substack
+    substackUrl: "https://substack.com/@noemierembobine",
+    // Adresse de la billetterie (Eventbrite ou autre). Laissez vide pour
+    // que tous les boutons « Réserver » mènent au formulaire du site.
+    billetterieUrl: "",
+    // Programme en ligne « Back to basics, en cuisine »
+    programmeUrl: "https://rembobine.thinkific.com/courses/programme-complet-21jours",
+    // Page d'achat ou de téléchargement du guide « Pep's & omelette ».
+    // Laissez vide : le bouton mène alors au formulaire du site.
+    guidePepsUrl: "https://rembobine.thinkific.com/products/digital_downloads/petitsdejproteines"
+  };
+</script>
+
+<style>
+:root{
+  color-scheme: light;
+  --forest:#21402F;
+  --forest-deep:#1A3426;
+  --cream:#F5EFE6;
+  --beige:#F1E9DD;
+  --ink:#0F1A26;
+  --lavender:#B099D2;
+  --purple:#6A56A0;
+  --orange:#FE4E00;
+  --orange-deep:#CF3D04;
+  --line-dark:rgba(15,26,38,.16);
+  --line-light:rgba(176,153,210,.4);
+
+  --serif:"Gloock", Georgia, "Times New Roman", serif;
+  --sans:"Jost", "Futura", "Helvetica Neue", Arial, sans-serif;
+
+  --step--1:clamp(.88rem,.85rem + .12vw,.95rem);
+  --step-0:clamp(1.02rem,.98rem + .2vw,1.15rem);
+  --step-1:clamp(1.25rem,1.12rem + .55vw,1.6rem);
+  --step-2:clamp(1.7rem,1.35rem + 1.5vw,2.7rem);
+  --step-3:clamp(2.3rem,1.6rem + 3vw,4.4rem);
+  --step-4:clamp(3.1rem,1.8rem + 6vw,7.6rem);
+
+  --gutter:clamp(1rem,4.5vw,4rem);
+  --max:74rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--forest);color:var(--cream);
+  font-family:var(--sans);font-size:var(--step-0);line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+/* grain, comme sur les visuels de la saison */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.12;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .25 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:.95;margin:0;letter-spacing:-.005em}
+p{margin:0}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.label{font-family:var(--sans);font-weight:500;text-transform:uppercase;letter-spacing:.2em;font-size:var(--step--1);line-height:1.5}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--cream);color:var(--ink);padding:.6rem 1rem;z-index:60}
+.skip:focus{left:1rem;top:1rem}
+
+/* Sections claires */
+.light{background:var(--beige);color:var(--ink)}
+.light .label{color:var(--orange-deep)}
+.section{padding-block:clamp(4rem,9vw,8rem)}
+
+/* ---------- Logos : toujours seuls, posés sur leur propre pastille ---------- */
+.tile{display:block;padding:0;background:none;border:0;box-shadow:none}
+.tile img{width:100%;height:auto}
+a.tile{transition:transform .2s}
+a.tile:hover{transform:translateY(-2px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pills{list-style:none;margin:1.6rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.pills li{padding:.55rem 1.1rem;border:1.5px solid var(--line-light);border-radius:999px;color:var(--cream);font-weight:500;letter-spacing:.08em;font-size:var(--step--1)}
+
+/* ---------- Boutons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:3.1rem;padding:.8rem 1.6rem;
+  font:500 var(--step--1)/1 var(--sans);text-transform:uppercase;letter-spacing:.16em;text-decoration:none;
+  border-radius:999px;border:2px solid var(--orange);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s;
+}
+.btn-solid{background:var(--orange);color:var(--beige)}
+.btn-solid:hover{background:var(--orange-deep);border-color:var(--orange-deep)}
+.btn-line{background:transparent;color:var(--cream);border-color:var(--lavender)}
+.btn-line:hover{background:var(--lavender);color:var(--ink)}
+.light .btn-line{color:var(--ink);border-color:var(--ink)}
+.light .btn-line:hover{background:var(--ink);color:var(--beige)}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem}
+
+/* ---------- En-tête ---------- */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--forest) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line-light)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.4rem}
+.top .logo img{width:clamp(8.5rem,16vw,11.5rem);height:auto}
+.nav{display:flex;align-items:center;gap:clamp(1rem,2.2vw,2rem)}
+.nav a{text-decoration:none;font-weight:500;text-transform:uppercase;letter-spacing:.16em;font-size:.82rem;color:var(--cream)}
+.nav a:not(.btn):hover{color:var(--lavender)}
+.nav .btn{min-height:2.6rem;padding:.6rem 1.1rem;font-size:.78rem}
+@media (max-width:820px){.nav a:not(.btn){display:none}}
+
+/* ---------- Héros ---------- */
+.hero{padding-block:clamp(2rem,5vw,3.5rem) clamp(4rem,8vw,7rem);text-align:center}
+.hero .tagline{color:var(--lavender)}
+.triptych{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.5rem,1.2vw,.9rem);margin-top:clamp(1.4rem,3vw,2.2rem)}
+.triptych img{width:100%;height:clamp(13rem,42vw,30rem);object-fit:cover;border-radius:4px}
+.hero .kicker{margin-top:clamp(2.4rem,5vw,4rem);color:var(--lavender)}
+.hero h1{font-size:var(--step-4);line-height:.86;margin-top:.6rem}
+.hero .dates{margin-top:1.4rem;color:var(--orange);font-weight:500;text-transform:uppercase;letter-spacing:.14em;font-size:var(--step-2);line-height:1.1}
+.hero .with{margin-top:.6rem;color:var(--lavender)}
+.hero .actions{justify-content:center;margin-top:2.2rem}
+.ticketing{display:inline-block;margin-top:1.6rem;padding:.5rem 1rem;border-radius:999px;background:var(--lavender);color:var(--ink);font-size:.82rem}
+
+/* ---------- Trois façons ---------- */
+.ways h2{font-size:var(--step-3);line-height:.92}
+.ways h2 span{display:block;font-size:.5em;margin-bottom:.2em}
+.ways .intro{margin-top:1.2rem;font-size:var(--step-1);max-width:34ch;line-height:1.4}
+.ways ol{list-style:none;margin:clamp(2.2rem,5vw,3.6rem) 0 0;padding:0}
+.ways li{display:grid;grid-template-columns:minmax(0,19rem) minmax(0,1fr);gap:clamp(1.5rem,6vw,5.5rem);align-items:center;border-top:1.5px solid var(--line-dark);padding-block:clamp(1.6rem,3.5vw,2.4rem)}
+.ways li .label{margin-top:0}
+.ways .tile{max-width:16rem}
+.ways li p:last-child{margin-top:.4rem;max-width:46ch}
+.ways li a{color:inherit;text-decoration:none}
+.ways li a:hover{color:var(--orange-deep)}
+@media (max-width:640px){.ways li{grid-template-columns:1fr;gap:1rem}.ways .tile{max-width:11rem}}
+.ways .more-link{display:inline-block;margin-top:.8rem;font-weight:500;text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;color:var(--orange-deep)}
+
+/* ---------- Ateliers en ligne ---------- */
+.online .head{display:grid;grid-template-columns:minmax(0,18rem) minmax(0,1fr);gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.online h2{font-size:var(--step-3)}
+.online .sub{font-size:var(--step-1);margin-top:.5rem}
+@media (max-width:700px){.online .head{grid-template-columns:1fr}.online .head .tile{max-width:15rem}}
+
+.free{margin-top:clamp(2rem,4vw,3rem);border-radius:1.6rem;background:var(--beige);color:var(--ink);padding:clamp(1.3rem,3vw,2rem);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(1rem,3vw,2rem);align-items:center}
+.free .day{font-family:var(--serif);font-size:var(--step-3);line-height:.9;color:var(--orange-deep)}
+.free .label{color:var(--purple);font-weight:600}
+.free h3{font-family:var(--sans);font-weight:500;font-size:var(--step-1);line-height:1.15;margin-top:.2rem}
+.free p{margin-top:.4rem}
+.free .bonus{color:var(--orange-deep);font-weight:500;font-size:var(--step--1)}
+.free .btn{white-space:nowrap}
+@media (max-width:760px){.free{grid-template-columns:1fr}.free .btn{justify-self:start}}
+
+.cycles{margin-top:clamp(2.5rem,5vw,4rem);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,3vw,2.5rem)}
+.cycle > .label{color:var(--c)}
+.cycle h3{font-size:var(--step-2);color:var(--c);margin-top:.4rem;margin-bottom:1rem}
+.cycle ul{list-style:none;margin:0;padding:0}
+.cycle li{border-top:1.5px solid var(--line-light);padding:.9rem 0 1rem}
+.cycle li .label{color:var(--c);font-size:.8rem}
+.cycle li strong{display:block;font-weight:500;font-size:var(--step-1);line-height:1.15;margin-top:.3rem}
+.cycle li span{display:block;color:var(--lavender);font-size:var(--step--1);margin-top:.25rem}
+@media (max-width:600px){.cycles{grid-template-columns:1fr}}
+
+/* ---------- Dimanches ---------- */
+.sundays .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(2rem,6vw,5rem);align-items:start}
+.sundays .pics{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;position:sticky;top:6rem}
+.sundays .pics img{width:100%;height:100%;object-fit:cover;border-radius:4px;aspect-ratio:1/1}
+.sundays .tile{max-width:17rem}
+.sundays h2{font-size:var(--step-3);margin-top:clamp(1.8rem,3vw,2.4rem)}
+.sundays .where{margin-top:1rem;font-size:var(--step-1);line-height:1.35;max-width:30ch}
+.sundays .label.big{margin-top:1.4rem}
+.dates-list{list-style:none;margin:2rem 0 0;padding:0}
+.dates-list li{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1rem;align-items:baseline;border-top:1.5px solid var(--line-dark);padding:1rem 0 1.1rem}
+.dates-list .d{font-family:var(--serif);font-size:clamp(1.5rem,1.2rem + 1vw,2.1rem);white-space:nowrap;line-height:1;color:var(--purple)}
+.dates-list strong{display:block;font-weight:500;font-size:var(--step-1);line-height:1.15}
+.dates-list span{display:block;margin-top:.25rem;color:#3c4550}
+.sundays .actions{margin-top:2rem}
+@media (max-width:600px){.sundays .grid{grid-template-columns:1fr}.sundays .pics{order:2;position:static}}
+@media (max-width:480px){.dates-list li{grid-template-columns:1fr;gap:.2rem}}
+
+/* ---------- Retraites ---------- */
+.retreats{text-align:center}
+.retreats .tile{max-width:20rem;margin-inline:auto}
+.retreats .where{margin-top:1.6rem;color:var(--beige);font-weight:600;letter-spacing:.14em}
+.places{margin-top:clamp(2rem,4vw,3rem);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.5vw,1.6rem);text-align:left}
+.place img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.place .label{margin-top:1.2rem;color:var(--lavender);font-size:.8rem}
+.place h3{font-size:var(--step-2);margin-top:.3rem}
+.place .when{font-size:var(--step-1);font-weight:500;margin-top:.4rem}
+.place .price{margin-top:.5rem;color:var(--orange);font-size:.8rem}
+.retreats .actions{justify-content:center;margin-top:clamp(2rem,4vw,3rem)}
+@media (max-width:640px){.places{grid-template-columns:1fr}}
+
+/* ---------- Tarifs ---------- */
+.prices h2{font-size:var(--step-3)}
+.prices .intro{margin-top:1rem;font-size:var(--step-1);max-width:36ch;line-height:1.4}
+.price-list{list-style:none;margin:clamp(2rem,4vw,3rem) 0 0;padding:0}
+.price-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem;align-items:start;border-top:1.5px solid var(--line-dark);padding:1.4rem 0 1.5rem}
+.price-list h3{font-size:var(--step-2)}
+.price-list p{margin-top:.5rem;color:#3c4550;max-width:52ch}
+.price-list .amount{font-family:var(--serif);font-size:var(--step-3);line-height:.9;white-space:nowrap;text-align:right}
+.price-list li:nth-child(1) .amount{color:var(--orange-deep)}
+.price-list li:nth-child(2) .amount{color:var(--purple)}
+.price-list li:nth-child(4) .amount{color:var(--orange-deep)}
+.prices .note{margin-top:1.4rem;font-size:var(--step--1);color:#3c4550;max-width:60ch}
+.gift{margin-top:clamp(2.2rem,4vw,3rem);background:var(--forest);color:var(--cream);border-radius:1.6rem;padding:clamp(1.4rem,3vw,2.2rem);display:flex;flex-wrap:wrap;gap:1.2rem 2rem;align-items:center;justify-content:space-between}
+.gift h3{font-size:var(--step-2)}
+.gift p{margin-top:.4rem;color:var(--lavender);max-width:46ch}
+@media (max-width:560px){.price-list li{grid-template-columns:1fr}.price-list .amount{text-align:left}}
+
+/* ---------- Réserver ---------- */
+.book .grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,6vw,5rem)}
+.book h2{font-size:var(--step-3)}
+.book .aside p{margin-top:1.2rem;color:var(--lavender);max-width:32ch}
+.book .aside .ticket-link{margin-top:1.6rem}
+form{display:grid;gap:1.3rem}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.lbl{display:block;font-weight:500;font-size:var(--step--1);margin-bottom:.45rem;color:var(--cream)}
+.opt{font-weight:400;color:var(--lavender)}
+.choices{display:flex;flex-wrap:wrap;gap:.5rem}
+.choices label{position:relative}
+.choices input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.choices span{display:inline-block;padding:.55rem 1rem;border-radius:999px;border:1.5px solid var(--line-light);font-size:var(--step--1);cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.choices span:hover{border-color:var(--lavender)}
+.choices input:checked + span{background:var(--lavender);border-color:var(--lavender);color:var(--ink)}
+.choices input:focus-visible + span{outline:3px solid var(--orange);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
+  width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--cream);
+  border:1.5px solid transparent;border-radius:.7rem;padding:.8rem .95rem;
+}
+textarea{min-height:7rem;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(254,78,0,.3)}
+.extra{display:grid;gap:1.2rem;padding:1.3rem;border-radius:1.1rem;background:var(--forest-deep);border:1px solid var(--line-light)}
+.extra[hidden]{display:none}
+.checks{display:grid;gap:.5rem}
+.check{display:flex;gap:.65rem;align-items:flex-start;font-size:var(--step--1)}
+.check input{width:1.15rem;height:1.15rem;margin-top:.2rem;accent-color:var(--orange);flex:none}
+.consent{color:var(--lavender)}
+.consent a{color:var(--cream)}
+.hp{display:none}
+.status{font-size:var(--step--1);padding:.9rem 1rem;border-radius:.7rem}
+.status:empty{display:none}
+.status.ok{background:var(--beige);color:var(--forest)}
+.status.err{background:#FFE2D3;color:#8A2400}
+form .btn{justify-self:start}
+form .btn[disabled]{opacity:.6;cursor:wait}
+@media (max-width:1000px){.book .row{grid-template-columns:1fr}}
+@media (max-width:600px){.book .grid{grid-template-columns:1fr}}
+
+/* ---------- Toute l'année ---------- */
+.more .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.5rem,3vw,2.5rem)}
+.more > .wrap > .label{margin-bottom:1.4rem}
+.strip{padding-block:clamp(2.5rem,6vw,4.5rem)}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.5rem,1.2vw,.9rem)}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+@media (max-width:600px){.strip img{aspect-ratio:2/3}}
+.more article{border-top:1.5px solid var(--line-dark);padding-top:1.2rem}
+.more h3{font-size:var(--step-2);margin-top:.5rem}
+.more p{margin-top:.6rem;max-width:36ch}
+.more a.go{display:inline-block;margin-top:1rem;font-weight:500;text-transform:uppercase;letter-spacing:.14em;font-size:.82rem;color:var(--orange-deep)}
+@media (max-width:1000px){.more .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.more .grid{grid-template-columns:1fr}}
+
+/* ---------- Pied de page ---------- */
+.foot{padding-block:3rem;border-top:1px solid var(--line-light)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:1.4rem 2.5rem;justify-content:space-between;align-items:flex-end}
+.foot img{width:12rem;height:auto}
+.foot nav{display:flex;flex-wrap:wrap;gap:1.4rem}
+.foot a{text-decoration:none;font-size:.82rem;text-transform:uppercase;letter-spacing:.14em}
+.foot a:hover{color:var(--lavender)}
+.foot small{display:block;margin-top:.8rem;color:var(--lavender);font-size:.8rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><img src="images/logo-lavande.png" alt="Rembobine, back to basics" width="800" height="319"></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#ateliers">Ateliers en ligne</a>
+      <a href="#dimanches">Dimanches</a>
+      <a href="#retraites">Retraites</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#reserver" class="btn btn-solid js-book">Réserver</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <!-- Héros -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="label tagline">Cuisine vivante &nbsp;•&nbsp; naturo &nbsp;•&nbsp; good vibes</p>
+      <div class="triptych">
+        <img src="images/portrait-noemie.jpg" alt="Noémie, en charge de la cuisine vivante" style="object-position:50% 30%">
+        <img src="images/fleurs.jpg" alt="Fleurs orange floues sur un fond lavande">
+        <img src="images/portrait-eve.jpg" alt="Eve, naturopathe" style="object-position:50% 30%">
+      </div>
+      <p class="label kicker">Nouvelle</p>
+      <h1>saison<br>rembobine</h1>
+      <p class="dates">Janvier → juillet 2027</p>
+      <p class="label with">avec Noémie &amp; Eve</p>
+      <div class="actions">
+        <a class="btn btn-solid js-book" href="#reserver">Réserver ma place</a>
+        <a class="btn btn-line" href="#formats">Découvrir la saison</a>
+      </div>
+      <p class="ticketing label" id="ticketing">Billetterie ouverte</p>
+    </div>
+  </section>
+
+  <!-- Trois façons -->
+  <section class="ways light section" id="formats" aria-labelledby="formats-titre">
+    <div class="wrap">
+      <h2 id="formats-titre"><span>Trois façons de</span>rembobiner</h2>
+      <p class="intro">Face A cuisine, face B naturo : à chaque rendez-vous, la cuisine vivante de Noémie et l'éclairage naturo d'Eve.</p>
+      <ol>
+        <li>
+          <a class="tile" href="#ateliers"><img src="images/ateliers.png" alt="Ateliers Rembobine" width="800" height="314"></a>
+          <div>
+            <h3 class="sr">Ateliers en ligne</h3>
+            <p class="label">12 ateliers · un mardi sur deux à 19h</p>
+            <p>Une thématique par atelier : 30 min de naturo, 1h en cuisine, et le replay.</p>
+            <a class="more-link" href="#ateliers">Voir les 12 dates</a>
+          </div>
+        </li>
+        <li>
+          <a class="tile" href="#dimanches"><img src="images/dimanches.png" alt="Dimanches Rembobine" width="800" height="309"></a>
+          <div>
+            <h3 class="sr">Dimanches Rembobine</h3>
+            <p class="label">Une journée, quatre dates</p>
+            <p>Une mini-retraite chez Eve, à L'Étang-la-Ville (78), à 40&nbsp;min en train de Paris.</p>
+            <a class="more-link" href="#dimanches">Voir les 4 dates</a>
+          </div>
+        </li>
+        <li>
+          <a class="tile" href="#retraites"><img src="images/retraites.png" alt="Retraites Rembobine" width="800" height="314"></a>
+          <div>
+            <h3 class="sr">Retraites</h3>
+            <p class="label">2 ou 3 nuits, en février et en avril</p>
+            <p>L'immersion totale en Normandie, dans des lieux d'exception.</p>
+            <a class="more-link" href="#retraites">Voir les deux lieux</a>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Ateliers en ligne -->
+  <section class="online section" id="ateliers" aria-labelledby="ateliers-titre">
+    <div class="wrap">
+      <div class="head">
+        <div class="tile dark"><img src="images/ateliers-clair.png" alt="Ateliers Rembobine" width="800" height="314"></div>
+        <div>
+          <h2 id="ateliers-titre">on cuisine ensemble</h2>
+          <p class="sub">de ta cuisine à la mienne</p>
+        </div>
+      </div>
+      <ul class="pills">
+        <li>Un mardi sur deux à 19h</li>
+        <li>1h30 en direct</li>
+        <li>Replay inclus</li>
+      </ul>
+
+      <div class="free">
+        <p class="day">5 janv.</p>
+        <div>
+          <p class="label">Atelier offert · mardi 19h</p>
+          <h3>On rembobine après les fêtes</h3>
+          <p>Retrouver son rythme, sans détox ni privation. 30 min de naturo avec Eve, 1h en cuisine avec Noémie.</p>
+          <p class="bonus">Et une petite surprise t'attend pendant le live.</p>
+        </div>
+        <a class="btn btn-solid" href="#reserver" data-pick="live">Je m'inscris, c'est gratuit</a>
+      </div>
+
+      <div class="cycles">
+        <div class="cycle" style="--c:var(--orange)">
+          <p class="label">Cycle 1 · janv. → mars</p>
+          <h3>les fondations</h3>
+          <ul>
+            <li><p class="label">19 janv.</p><strong>Le corps, une intelligence extraordinaire</strong><span>Comprendre comment il fonctionne pour mieux l'écouter</span></li>
+            <li><p class="label">2 févr.</p><strong>La digestion</strong><span>Le ventre, point de départ de la vitalité</span></li>
+            <li><p class="label">16 févr.</p><strong>Nourrir ses cellules</strong><span>L'essentiel dans l'assiette, au fil des saisons</span></li>
+            <li><p class="label">2 mars</p><strong>L'alimentation vivante</strong><span>Germer, fermenter, garder le vivant</span></li>
+          </ul>
+        </div>
+        <div class="cycle" style="--c:var(--lavender)">
+          <p class="label">Cycle 2 · mars → mai</p>
+          <h3>l'équilibre</h3>
+          <ul>
+            <li><p class="label">16 mars</p><strong>L'énergie au quotidien</strong><span>Les gestes simples pour ne plus tirer sur la corde</span></li>
+            <li><p class="label">30 mars</p><strong>Sucre, glycémie et coups de fatigue</strong><span>Une énergie stable, sans frustration</span></li>
+            <li><p class="label">27 avril</p><strong>Stress et système nerveux</strong><span>Les aliments et rituels qui apaisent</span></li>
+            <li><p class="label">11 mai</p><strong>Sommeil et rythmes biologiques</strong><span>Retrouver des nuits qui réparent</span></li>
+          </ul>
+        </div>
+        <div class="cycle" style="--c:#E4B5A2">
+          <p class="label">Cycle 3 · mai → juil.</p>
+          <h3>voyages</h3>
+          <ul>
+            <li><p class="label">25 mai</p><strong>Inde</strong><span>Les épices et la sagesse de l'ayurveda</span></li>
+            <li><p class="label">8 juin</p><strong>Corée</strong><span>L'art des fermentations</span></li>
+            <li><p class="label">22 juin</p><strong>Japon</strong><span>Umami et satiété</span></li>
+            <li><p class="label">6 juil.</p><strong>Liban</strong><span>La cuisine du partage</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dimanches -->
+  <section class="sundays light section" id="dimanches" aria-labelledby="dimanches-titre">
+    <div class="wrap grid">
+      <div class="pics">
+        <img src="images/cuisine-noemie.jpg" alt="Noémie plie des galettes à côté de bols de pesto vert">
+        <img src="images/pesto.jpg" alt="Vue du dessus : bol de pesto et galettes pliées en triangle" style="object-position:55% 50%">
+        <img src="images/boisson.jpg" alt="Une main saupoudre d'épices deux tasses de boisson chaude dorée">
+        <img src="images/eve-mouvement.jpg" alt="Eve, le bras levé, pendant un temps de mouvement devant une grande baie vitrée" style="object-position:50% 0%">
+      </div>
+      <div>
+        <div class="tile"><img src="images/dimanches.png" alt="Dimanches Rembobine" width="800" height="309"></div>
+        <h2 id="dimanches-titre">des mini-retraites d'une journée</h2>
+        <p class="where">Chez Eve, à L'Étang-la-Ville (78), à 40&nbsp;min en train de Paris.</p>
+        <p class="label big">On cuisine, on comprend, on se pose</p>
+        <ul class="dates-list">
+          <li><p class="d">24 janv.</p><div><strong>Énergie, fatigue et récupération</strong><span>Recharger les batteries au cœur de l'hiver</span></div></li>
+          <li><p class="d">21 mars</p><div><strong>Le renouveau et la cueillette sauvage</strong><span>Cueillir et cuisiner le printemps</span></div></li>
+          <li><p class="d">23 mai</p><div><strong>Stress et système nerveux</strong><span>Attaquer la belle saison avec sérénité</span></div></li>
+          <li><p class="d">6 juin</p><div><strong>Les hormones au fil de la vie</strong><span>Une assiette alliée à chaque étape</span></div></li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-solid js-book" href="#reserver" data-pick="dimanche">Réserver un Dimanche</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Retraites -->
+  <section class="retreats section" id="retraites" aria-labelledby="retraites-titre">
+    <div class="wrap">
+      <h2 id="retraites-titre" class="tile dark"><img src="images/retraites-clair.png" alt="Retraites Rembobine" width="800" height="314"></h2>
+      <p class="label where">En Normandie<br>2 ou 3 nuits dans des lieux d'exception</p>
+      <div class="places">
+        <article class="place">
+          <img src="images/moulin.jpg" alt="Salle sous les poutres du Moulin, voilages et tapis de yoga">
+          <p class="label">2 nuits · hiver</p>
+          <h3>Le Moulin</h3>
+          <p class="when">26 → 28 février</p>
+          <p class="label price">Dès 590 € en early bird</p>
+        </article>
+        <article class="place">
+          <img src="images/namo.jpg" alt="Le pavillon du Namo Ryokan à la tombée de la nuit, reflété dans le bassin" style="object-position:50% 60%">
+          <p class="label">3 nuits · printemps</p>
+          <h3>Namo Ryokan</h3>
+          <p class="when">22 → 25 avril</p>
+          <p class="label price">Dès 790 € en early bird</p>
+        </article>
+      </div>
+      <div class="actions">
+        <a class="btn btn-solid js-book" href="#reserver" data-pick="retraite">Réserver ma retraite</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tarifs -->
+  <section class="prices light section" id="tarifs" aria-labelledby="tarifs-titre">
+    <div class="wrap">
+      <h2 id="tarifs-titre">compose ta saison</h2>
+      <p class="intro">À l'unité ou en pack : plus tu t'engages, plus c'est doux.</p>
+      <ul class="price-list">
+        <li><div><h3>Ateliers en ligne</h3><p>35 € l'atelier · cycle de 4 ateliers : 120 € · 2 cycles : 225 € · les 12 : 320 €</p></div><p class="amount">35 €</p></li>
+        <li><div><h3>Dimanches Rembobine</h3><p>120 € la journée · 2 Dimanches : 225 € · les 4 : 420 €</p></div><p class="amount">120 €</p></li>
+        <li><div><h3>Le combo</h3><p>1 Dimanche + 1 cycle de 4 ateliers en ligne, au lieu de 240 €</p></div><p class="amount">215 €</p></li>
+        <li><div><h3>Retraites</h3><p>Le Moulin : 590 € en chambre partagée, 850 € en chambre privée. Namo Ryokan : 790 € et 1 050 €. Tarifs early bird.</p></div><p class="amount">dès 590 €</p></li>
+      </ul>
+      <p class="note">Tu es déjà venue à un Dimanche ou à une retraite ? Le Dimanche est à 110 € pour toi (non cumulable avec les packs).</p>
+
+      <div class="gift">
+        <div>
+          <h3>Offre une parenthèse</h3>
+          <p>Cartes cadeaux : un Dimanche, un cycle d'ateliers, le combo ou un bon pour une retraite.</p>
+        </div>
+        <a class="btn btn-solid" href="#reserver" data-pick="cadeau">Offrir une carte cadeau</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Réserver -->
+  <section class="book section" id="reserver" aria-labelledby="reserver-titre">
+    <div class="wrap grid">
+      <div class="aside">
+        <h2 id="reserver-titre">réserver</h2>
+        <p>Un atelier, un Dimanche, une retraite, une carte cadeau ou une question : tout passe par ce formulaire. On te répond personnellement pour confirmer ta place, avec les infos de paiement (virement ou Wero). Ta place est réservée à réception du paiement.</p>
+        <a class="btn btn-line ticket-link" id="ticket-link" href="#" target="_blank" rel="noopener" hidden>Aller sur la billetterie</a>
+      </div>
+
+      <form id="form" novalidate>
+        <fieldset>
+          <legend>Ma demande concerne</legend>
+          <div class="choices">
+            <label><input type="radio" name="demande" value="Atelier offert du 5 janvier" data-key="live" checked><span>L'atelier offert du 5 janv.</span></label>
+            <label><input type="radio" name="demande" value="Ateliers en ligne" data-key="ateliers"><span>Les ateliers en ligne</span></label>
+            <label><input type="radio" name="demande" value="Dimanche Rembobine" data-key="dimanche"><span>Un Dimanche</span></label>
+            <label><input type="radio" name="demande" value="Retraite" data-key="retraite"><span>Une retraite</span></label>
+            <label><input type="radio" name="demande" value="Carte cadeau" data-key="cadeau"><span>Une carte cadeau</span></label>
+            <label><input type="radio" name="demande" value="Atelier en entreprise" data-key="entreprise"><span>Un atelier en entreprise</span></label>
+            <label><input type="radio" name="demande" value="Autre question" data-key="autre"><span>Autre chose</span></label>
+          </div>
+        </fieldset>
+
+        <div class="row">
+          <div><label class="lbl" for="prenom">Prénom</label><input id="prenom" name="prenom" type="text" autocomplete="given-name" required></div>
+          <div><label class="lbl" for="nom">Nom <span class="opt" id="nom-opt" hidden>(facultatif)</span></label><input id="nom" name="nom" type="text" autocomplete="family-name"></div>
+        </div>
+        <div class="row">
+          <div><label class="lbl" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div><label class="lbl" for="tel">Téléphone <span class="opt">(facultatif)</span></label><input id="tel" name="telephone" type="tel" autocomplete="tel"></div>
+        </div>
+
+        <div class="extra" data-for="ateliers">
+          <div class="row">
+            <div>
+              <label class="lbl" for="formule">Formule</label>
+              <select id="formule" name="formule">
+                <option>1 atelier (35 €)</option>
+                <option>Cycle 1, les fondations (120 €)</option>
+                <option>Cycle 2, l'équilibre (120 €)</option>
+                <option>Cycle 3, voyages (120 €)</option>
+                <option>2 cycles (225 €)</option>
+                <option>Les 12 ateliers (320 €)</option>
+                <option>Le combo : 1 cycle + 1 Dimanche (215 €)</option>
+              </select>
+            </div>
+            <div>
+              <label class="lbl" for="atelier">Quel atelier ? <span class="opt">(si à l'unité)</span></label>
+              <select id="atelier" name="atelier">
+                <option value="">À préciser</option>
+                <option>19 janv. · Le corps, une intelligence extraordinaire</option>
+                <option>2 févr. · La digestion</option>
+                <option>16 févr. · Nourrir ses cellules</option>
+                <option>2 mars · L'alimentation vivante</option>
+                <option>16 mars · L'énergie au quotidien</option>
+                <option>30 mars · Sucre, glycémie et coups de fatigue</option>
+                <option>27 avril · Stress et système nerveux</option>
+                <option>11 mai · Sommeil et rythmes biologiques</option>
+                <option>25 mai · Inde</option>
+                <option>8 juin · Corée</option>
+                <option>22 juin · Japon</option>
+                <option>6 juil. · Liban</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="extra" data-for="dimanche" hidden>
+          <fieldset>
+            <legend>Quel(s) Dimanche(s) ?</legend>
+            <div class="checks">
+              <label class="check"><input type="checkbox" name="dimanches" value="24 janv. · Énergie, fatigue et récupération"><span>24 janv. · Énergie, fatigue et récupération</span></label>
+              <label class="check"><input type="checkbox" name="dimanches" value="21 mars · Le renouveau et la cueillette sauvage"><span>21 mars · Le renouveau et la cueillette sauvage</span></label>
+              <label class="check"><input type="checkbox" name="dimanches" value="23 mai · Stress et système nerveux"><span>23 mai · Stress et système nerveux</span></label>
+              <label class="check"><input type="checkbox" name="dimanches" value="6 juin · Les hormones au fil de la vie"><span>6 juin · Les hormones au fil de la vie</span></label>
+            </div>
+          </fieldset>
+          <label class="check"><input type="checkbox" name="deja_venue" value="oui"><span>Je suis déjà venue à un Dimanche ou à une retraite (tarif à 110 €)</span></label>
+          <div><label class="lbl" for="alim1">Alimentation : allergies, intolérances ou besoins particuliers <span class="opt">(facultatif)</span></label><input id="alim1" name="alimentation" type="text"></div>
+        </div>
+
+        <div class="extra" data-for="retraite" hidden>
+          <div class="row">
+            <div>
+              <label class="lbl" for="lieu">Retraite</label>
+              <select id="lieu" name="retraite">
+                <option>Le Moulin · 26 → 28 février</option>
+                <option>Namo Ryokan · 22 → 25 avril</option>
+                <option>Les deux</option>
+              </select>
+            </div>
+            <div>
+              <label class="lbl" for="chambre">Chambre</label>
+              <select id="chambre" name="chambre">
+                <option>Partagée</option>
+                <option>Privée</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label class="lbl" for="places">Nombre de places</label>
+              <select id="places" name="places"><option>1</option><option>2</option><option>3</option></select>
+            </div>
+            <div><label class="lbl" for="alim2">Alimentation <span class="opt">(facultatif)</span></label><input id="alim2" name="alimentation" type="text"></div>
+          </div>
+        </div>
+
+        <div class="extra" data-for="cadeau" hidden>
+          <div class="row">
+            <div>
+              <label class="lbl" for="carte">Carte cadeau</label>
+              <select id="carte" name="carte_cadeau">
+                <option>Un Dimanche (120 €)</option>
+                <option>Un cycle d'ateliers (120 €)</option>
+                <option>Le combo (215 €)</option>
+                <option>Un bon pour une retraite (montant libre)</option>
+              </select>
+            </div>
+            <div><label class="lbl" for="pour">Pour qui ? <span class="opt">(facultatif)</span></label><input id="pour" name="destinataire" type="text" placeholder="Prénom de la personne"></div>
+          </div>
+        </div>
+
+        <div class="extra" data-for="entreprise" hidden>
+          <div class="row">
+            <div><label class="lbl" for="societe">Entreprise</label><input id="societe" name="entreprise" type="text" autocomplete="organization"></div>
+            <div><label class="lbl" for="nb">Nombre de participants</label><input id="nb" name="participants" type="number" min="1" inputmode="numeric"></div>
+          </div>
+          <div><label class="lbl" for="periode">Période ou date souhaitée <span class="opt">(facultatif)</span></label><input id="periode" name="periode" type="text" placeholder="Par exemple : courant mars, un jeudi midi"></div>
+        </div>
+
+        <div>
+          <label class="lbl" for="message">Ton message <span class="opt" id="msg-opt">(facultatif)</span></label>
+          <textarea id="message" name="message"></textarea>
+        </div>
+
+        <label class="check consent">
+          <input type="checkbox" name="consentement" value="oui" required>
+          <span>J'accepte que Rembobine utilise ces informations pour répondre à ma demande. Elles ne sont ni vendues ni partagées. Voir les <a href="mentions-legales.html">mentions légales</a>.</span>
+        </label>
+
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <button class="btn btn-solid" type="submit" id="send">Envoyer ma demande</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Toute l'année -->
+  <section class="more light section" aria-labelledby="annee-titre">
+    <div class="wrap">
+      <h2 id="annee-titre" class="label">Toute l'année</h2>
+      <div class="grid">
+        <article>
+          <h3>Good Food, Good Mood</h3>
+          <p>Un atelier culinaire pour les équipes : cuisiner ensemble des recettes qui soutiennent l'énergie et l'humeur.</p>
+          <a class="go" href="plaquette-good-food-good-mood.pdf" target="_blank" rel="noopener">Voir la plaquette (PDF)</a><br>
+          <a class="go" href="#reserver" data-pick="entreprise">Demander un devis</a>
+        </article>
+        <article>
+          <h3>Back to basics, en cuisine</h3>
+          <p>Le programme en ligne pour transformer ton assiette pas à pas, à ton rythme.</p>
+          <a class="go js-programme" href="https://rembobine.thinkific.com/courses/programme-complet-21jours" target="_blank" rel="noopener">Voir le programme</a>
+        </article>
+        <article>
+          <h3>Pep's &amp; omelette</h3>
+          <p>Le guide des petits déjeuners protéinés : des idées salées et sucrées pour une glycémie stable et une énergie qui tient jusqu'à midi.</p>
+          <a class="go" id="guide-peps" href="#reserver" data-pick="autre" data-msg="Bonjour, je souhaite recevoir le guide des petits déjeuners protéinés Pep's & omelette.">Je veux le guide</a>
+        </article>
+        <article>
+          <h3>La lettre Rembobine</h3>
+          <p>Recettes de saison, rituels simples et dates des prochains rendez-vous, tous les 10 à 15 jours.</p>
+          <a class="go" id="substack" href="#" target="_blank" rel="noopener">S'abonner</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Triptyque -->
+  <section class="strip" aria-label="En images">
+    <div class="wrap">
+      <img src="images/trip-chou-fleur.jpg" alt="Atelier de cuisine : une participante émiette du chou-fleur" loading="lazy">
+      <img src="images/trip-galettes.jpg" alt="Galettes garnies de jeunes pousses, avocat et oignons confits" loading="lazy">
+      <img src="images/trip-mouvement.jpg" alt="Un groupe, bras levés, pendant un temps de mouvement" loading="lazy">
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <img src="images/logo-lavande.png" alt="Rembobine, back to basics" width="800" height="319">
+      <small>© <span id="year">2026</span> Rembobine</small>
+    </div>
+    <nav aria-label="Liens secondaires">
+      <a href="https://www.instagram.com/rembobine_backtobasics" target="_blank" rel="noopener">Instagram</a>
+      <a class="js-programme" href="https://rembobine.thinkific.com/courses/programme-complet-21jours" target="_blank" rel="noopener">Back to basics, en cuisine</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var cfg = window.REMBOBINE || {};
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var sub = document.getElementById('substack');
+  sub.href = (cfg.substackUrl && cfg.substackUrl.indexOf('COLLER-ICI') === -1) ? cfg.substackUrl : 'https://www.instagram.com/rembobine_backtobasics';
+
+  /* Billetterie : avant le 8 décembre 2026, on annonce l'ouverture */
+  var tk = document.getElementById('ticketing');
+  if (new Date() < new Date('2026-12-08T00:00:00+01:00')) tk.textContent = 'Ouverture de la billetterie mardi 8 décembre';
+  if (cfg.programmeUrl) document.querySelectorAll('.js-programme').forEach(function(a){ a.href = cfg.programmeUrl; });
+  var gp = document.getElementById('guide-peps');
+  if (cfg.guidePepsUrl && cfg.guidePepsUrl.trim()){
+    gp.href = cfg.guidePepsUrl; gp.target = '_blank'; gp.rel = 'noopener';
+    gp.removeAttribute('data-pick'); gp.removeAttribute('data-msg');
+  }
+  var hasTicketing = !!(cfg.billetterieUrl && cfg.billetterieUrl.trim());
+  if (hasTicketing){
+    var tl = document.getElementById('ticket-link');
+    tl.href = cfg.billetterieUrl; tl.hidden = false;
+  }
+
+  /* Formulaire */
+  var form = document.getElementById('form');
+  var radios = form.querySelectorAll('input[name=demande]');
+  var extras = form.querySelectorAll('.extra');
+  var status = document.getElementById('status');
+  var msgOpt = document.getElementById('msg-opt');
+  var nomOpt = document.getElementById('nom-opt');
+
+  function show(key){
+    extras.forEach(function(el){
+      var on = el.getAttribute('data-for') === key;
+      el.hidden = !on;
+      el.querySelectorAll('input,select').forEach(function(i){ i.disabled = !on; });
+    });
+    msgOpt.hidden = (key === 'autre');
+    nomOpt.hidden = (key !== 'live');
+  }
+  radios.forEach(function(r){ r.addEventListener('change', function(){ show(r.dataset.key); }); });
+  show(form.querySelector('input[name=demande]:checked').dataset.key);
+
+  document.querySelectorAll('[data-pick]').forEach(function(a){
+    a.addEventListener('click', function(){
+      var r = form.querySelector('input[data-key="' + a.dataset.pick + '"]');
+      if (r){ r.checked = true; show(a.dataset.pick); }
+      if (a.dataset.msg){ var m = document.getElementById('message'); if (!m.value.trim()) m.value = a.dataset.msg; }
+    });
+  });
+
+  function say(text, kind){ status.textContent = text; status.className = 'status ' + (kind || ''); }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var key = form.querySelector('input[name=demande]:checked').dataset.key;
+    var need = ['prenom','email'];
+    if (key !== 'live') need.push('nom');
+    if (key === 'entreprise') need.push('societe');
+    if (key === 'autre') need.push('message');
+    for (var i=0;i<need.length;i++){
+      var f = document.getElementById(need[i]);
+      if (!f.value.trim()){ say('Il manque un champ : ' + f.labels[0].firstChild.textContent.trim() + '.', 'err'); f.focus(); return; }
+    }
+    if (key === 'dimanche' && !form.querySelector('input[name=dimanches]:checked')){
+      say('Coche au moins une date de Dimanche.', 'err'); form.querySelector('input[name=dimanches]').focus(); return;
+    }
+    var em = document.getElementById('email');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){ say("L'adresse email ne semble pas valide. Vérifie-la puis renvoie.", 'err'); em.focus(); return; }
+    if (!form.consentement.checked){ say("Coche la case d'accord pour qu'on puisse te répondre.", 'err'); form.consentement.focus(); return; }
+
+    if (!cfg.web3formsKey || cfg.web3formsKey.indexOf('COLLER-ICI') !== -1){
+      say("Aperçu : le formulaire fonctionne, mais il n'enverra les demandes qu'une fois la clé Web3Forms ajoutée.", 'ok');
+      return;
+    }
+
+    var fd = new FormData(form), data = {};
+    fd.forEach(function(v,k){ if (k !== 'botcheck' && v !== '') data[k] = fd.getAll(k).join(', '); });
+    data.access_key = cfg.web3formsKey;
+    data.subject = 'Rembobine : ' + data.demande + ' (' + data.prenom + (data.nom ? ' ' + data.nom : '') + ')';
+    data.from_name = 'Site Rembobine';
+    data.botcheck = form.botcheck.checked;
+
+    var btn = document.getElementById('send');
+    btn.disabled = true; btn.textContent = 'Envoi en cours…'; say('');
+    fetch('https://api.web3forms.com/submit', {
+      method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(data)
+    }).then(function(r){ return r.json(); }).then(function(res){
+      if (res.success){
+        form.reset(); show('live');
+        say('Demande envoyée. Merci ' + data.prenom + ', on te répond très vite par email avec les infos pour confirmer ta place.', 'ok');
+      } else {
+        say("La demande n'est pas partie (" + (res.message || 'erreur du service') + "). Réessaie dans un instant ou écris-nous sur Instagram.", 'err');
+      }
+    }).catch(function(){
+      say("La demande n'est pas partie : la connexion a été interrompue. Vérifie ta connexion puis renvoie.", 'err');
+    }).finally(function(){ btn.disabled = false; btn.textContent = 'Envoyer ma demande'; });
+  });
+})();
+</script>
+</body>
+</html>
