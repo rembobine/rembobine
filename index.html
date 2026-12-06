@@ -196,7 +196,18 @@ html{scroll-padding-top:5rem}
 .cycle li .label{color:var(--c);font-size:.8rem}
 .cycle li strong{display:block;font-weight:500;font-size:var(--step-1);line-height:1.15;margin-top:.3rem}
 .cycle li span{display:block;color:var(--lavender);font-size:var(--step--1);margin-top:.25rem}
-@media (max-width:600px){.cycles{grid-template-columns:1fr}}
+.cycle .toggle{display:none}
+@media (max-width:600px){
+  .cycles{grid-template-columns:1fr;gap:0}
+  .cycle{border-top:1.5px solid var(--line-light);padding:1.2rem 0}
+  .cycle:last-child{border-bottom:1.5px solid var(--line-light)}
+  .cycle h3{margin-bottom:.8rem}
+  .cycle .toggle{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0;background:none;border:0;color:var(--c);font:500 .8rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+  .cycle .toggle::after{content:"";width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-25%) rotate(45deg);transition:transform .2s}
+  .cycle.open .toggle::after{transform:translateY(25%) rotate(-135deg)}
+  .cycle:not(.open) ul{display:none}
+  .cycle ul{margin-top:.6rem}
+}
 
 /* ---------- Dimanches ---------- */
 .sundays .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(2rem,6vw,5rem);align-items:start}
@@ -420,7 +431,8 @@ form .btn[disabled]{opacity:.6;cursor:wait}
         <div class="cycle" style="--c:var(--orange)">
           <p class="label">Cycle 1 · janv. → mars</p>
           <h3>les fondations</h3>
-          <ul>
+          <button class="toggle" type="button" aria-expanded="false" aria-controls="cyc1">Voir les 4 dates</button>
+          <ul id="cyc1">
             <li><p class="label">19 janv.</p><strong>Le corps, une intelligence extraordinaire</strong><span>Comprendre comment il fonctionne pour mieux l'écouter</span></li>
             <li><p class="label">2 févr.</p><strong>La digestion</strong><span>Le ventre, point de départ de la vitalité</span></li>
             <li><p class="label">16 févr.</p><strong>Nourrir ses cellules</strong><span>L'essentiel dans l'assiette, au fil des saisons</span></li>
@@ -430,7 +442,8 @@ form .btn[disabled]{opacity:.6;cursor:wait}
         <div class="cycle" style="--c:var(--lavender)">
           <p class="label">Cycle 2 · mars → mai</p>
           <h3>l'équilibre</h3>
-          <ul>
+          <button class="toggle" type="button" aria-expanded="false" aria-controls="cyc2">Voir les 4 dates</button>
+          <ul id="cyc2">
             <li><p class="label">16 mars</p><strong>L'énergie au quotidien</strong><span>Les gestes simples pour ne plus tirer sur la corde</span></li>
             <li><p class="label">30 mars</p><strong>Sucre, glycémie et coups de fatigue</strong><span>Une énergie stable, sans frustration</span></li>
             <li><p class="label">27 avril</p><strong>Stress et système nerveux</strong><span>Les aliments et rituels qui apaisent</span></li>
@@ -440,7 +453,8 @@ form .btn[disabled]{opacity:.6;cursor:wait}
         <div class="cycle" style="--c:#E4B5A2">
           <p class="label">Cycle 3 · mai → juil.</p>
           <h3>voyages</h3>
-          <ul>
+          <button class="toggle" type="button" aria-expanded="false" aria-controls="cyc3">Voir les 4 dates</button>
+          <ul id="cyc3">
             <li><p class="label">25 mai</p><strong>Inde</strong><span>Les épices et la sagesse de l'ayurveda</span></li>
             <li><p class="label">8 juin</p><strong>Corée</strong><span>L'art des fermentations</span></li>
             <li><p class="label">22 juin</p><strong>Japon</strong><span>Umami et satiété</span></li>
@@ -754,6 +768,16 @@ form .btn[disabled]{opacity:.6;cursor:wait}
     var tl = document.getElementById('ticket-link');
     tl.href = cfg.billetterieUrl; tl.hidden = false;
   }
+
+  /* Cycles dépliables sur téléphone */
+  document.querySelectorAll('.cycle .toggle').forEach(function(b){
+    b.addEventListener('click', function(){
+      var c = b.closest('.cycle'), open = !c.classList.contains('open');
+      c.classList.toggle('open', open);
+      b.setAttribute('aria-expanded', open);
+      b.textContent = open ? 'Masquer les dates' : 'Voir les 4 dates';
+    });
+  });
 
   /* Formulaire */
   var form = document.getElementById('form');
