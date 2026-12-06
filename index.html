@@ -223,6 +223,14 @@ html{scroll-padding-top:5rem}
 .dates-list strong{display:block;font-weight:500;font-size:var(--step-1);line-height:1.15}
 .dates-list span{display:block;margin-top:.25rem;color:#3c4550}
 .sundays .actions{margin-top:2rem}
+.dim-toggle{display:none}
+@media (max-width:600px){
+  .dim-toggle{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;margin-top:1rem;padding:0;background:none;border:0;color:var(--purple);font:500 .8rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+  .dim-toggle::after{content:"";width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-25%) rotate(45deg);transition:transform .2s}
+  .dim-toggle[aria-expanded="true"]::after{transform:translateY(25%) rotate(-135deg)}
+  .dim-toggle[aria-expanded="false"] + .dates-list{display:none}
+  .dim-toggle + .dates-list{margin-top:.6rem}
+}
 @media (max-width:600px){.sundays .grid{grid-template-columns:1fr}.sundays .pics{order:2;position:static}}
 @media (max-width:480px){.dates-list li{grid-template-columns:1fr;gap:.2rem}}
 
@@ -479,7 +487,8 @@ form .btn[disabled]{opacity:.6;cursor:wait}
         <h2 id="dimanches-titre">des mini-retraites d'une journée</h2>
         <p class="where">Chez Eve, à L'Étang-la-Ville (78), à 40&nbsp;min en train de Paris.</p>
         <p class="label big">On cuisine, on comprend, on se pose</p>
-        <ul class="dates-list">
+        <button class="toggle dim-toggle" type="button" aria-expanded="false" aria-controls="dim-dates">Voir les 4 dates</button>
+        <ul class="dates-list" id="dim-dates">
           <li><p class="d">24 janv.</p><div><strong>Énergie, fatigue et récupération</strong><span>Recharger les batteries au cœur de l'hiver</span></div></li>
           <li><p class="d">21 mars</p><div><strong>Le renouveau et la cueillette sauvage</strong><span>Cueillir et cuisiner le printemps</span></div></li>
           <li><p class="d">23 mai</p><div><strong>Stress et système nerveux</strong><span>Attaquer la belle saison avec sérénité</span></div></li>
@@ -777,6 +786,13 @@ form .btn[disabled]{opacity:.6;cursor:wait}
       b.setAttribute('aria-expanded', open);
       b.textContent = open ? 'Masquer les dates' : 'Voir les 4 dates';
     });
+  });
+
+  var dt = document.querySelector('.dim-toggle');
+  dt.addEventListener('click', function(){
+    var open = dt.getAttribute('aria-expanded') !== 'true';
+    dt.setAttribute('aria-expanded', open);
+    dt.textContent = open ? 'Masquer les dates' : 'Voir les 4 dates';
   });
 
   /* Formulaire */
