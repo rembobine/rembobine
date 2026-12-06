@@ -130,7 +130,16 @@ a.tile:hover{transform:translateY(-2px)}
 .nav a{text-decoration:none;font-weight:500;text-transform:uppercase;letter-spacing:.16em;font-size:.82rem;color:var(--cream)}
 .nav a:not(.btn):hover{color:var(--lavender)}
 .nav .btn{min-height:2.6rem;padding:.6rem 1.1rem;font-size:.78rem}
-@media (max-width:820px){.nav a:not(.btn){display:none}}
+.links{display:flex;align-items:center;gap:clamp(1rem,2.2vw,2rem)}
+html{scroll-padding-top:5rem}
+@media (max-width:820px){
+  html{scroll-padding-top:7.5rem}
+  .top .wrap{flex-wrap:wrap;row-gap:0;min-height:0;padding-top:.6rem}
+  .nav{display:contents}
+  .links{order:3;flex-basis:100%;justify-content:space-between;gap:.8rem;overflow-x:auto;padding:.55rem 0 .7rem;margin-top:.5rem;border-top:1px solid var(--line-light)}
+  .links a{font-size:.74rem;letter-spacing:.1em;white-space:nowrap}
+  .links .lg{display:none}
+}
 
 /* ---------- Héros ---------- */
 .hero{padding-block:clamp(2rem,5vw,3.5rem) clamp(4rem,8vw,7rem);text-align:center}
@@ -172,7 +181,7 @@ a.tile:hover{transform:translateY(-2px)}
 .free p{margin-top:.4rem}
 .free .bonus{color:var(--orange-deep);font-weight:500;font-size:var(--step--1)}
 .free .btn{white-space:nowrap}
-@media (max-width:760px){.free{grid-template-columns:1fr}.free .btn{justify-self:start}}
+@media (max-width:760px){.free{grid-template-columns:minmax(0,1fr)}.free .btn{justify-self:start;white-space:normal}}
 
 .cycles{margin-top:clamp(2.5rem,5vw,4rem);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,3vw,2.5rem)}
 .cycle > .label{color:var(--c)}
@@ -303,10 +312,12 @@ form .btn[disabled]{opacity:.6;cursor:wait}
   <div class="wrap">
     <a class="logo" href="#"><img src="images/logo-lavande.png" alt="Rembobine, back to basics" width="800" height="319"></a>
     <nav class="nav" aria-label="Navigation principale">
-      <a href="#ateliers">Ateliers en ligne</a>
-      <a href="#dimanches">Dimanches</a>
-      <a href="#retraites">Retraites</a>
-      <a href="#tarifs">Tarifs</a>
+      <div class="links">
+        <a href="#ateliers">Ateliers<span class="lg"> en ligne</span></a>
+        <a href="#dimanches">Dimanches</a>
+        <a href="#retraites">Retraites</a>
+        <a href="#tarifs">Tarifs</a>
+      </div>
       <a href="#reserver" class="btn btn-solid js-book">Réserver</a>
     </nav>
   </div>
