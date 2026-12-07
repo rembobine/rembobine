@@ -215,7 +215,7 @@ html{scroll-padding-top:5rem}
 .sundays .pics img{width:100%;height:100%;object-fit:cover;border-radius:4px;aspect-ratio:1/1}
 .sundays .tile{max-width:17rem}
 .sundays h2{font-size:var(--step-3);margin-top:clamp(1.8rem,3vw,2.4rem)}
-.sundays .where{margin-top:1rem;font-size:var(--step-1);line-height:1.35;max-width:30ch}
+.sundays .where{margin-top:1rem;font-size:var(--step-0);line-height:1.5;max-width:36ch}
 .sundays .label.big{margin-top:1.4rem}
 .dates-list{list-style:none;margin:2rem 0 0;padding:0}
 .dates-list li{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1rem;align-items:baseline;border-top:1.5px solid var(--line-dark);padding:1rem 0 1.1rem}
@@ -244,17 +244,21 @@ html{scroll-padding-top:5rem}
 .place h3{font-size:var(--step-2);margin-top:.3rem}
 .place .when{font-size:var(--step-1);font-weight:500;margin-top:.4rem}
 .place .price{margin-top:.5rem;color:var(--orange);font-size:.8rem}
+.place .split{margin-top:.2rem;color:var(--lavender);font-size:.85rem}
 .retreats .actions{justify-content:center;margin-top:clamp(2rem,4vw,3rem)}
 @media (max-width:640px){.places{grid-template-columns:1fr}}
 
 /* ---------- Tarifs ---------- */
 .prices h2{font-size:var(--step-3)}
+.prices .split-intro{margin-top:.6rem;color:var(--orange-deep);font-weight:500}
 .prices .intro{margin-top:1rem;font-size:var(--step-1);max-width:36ch;line-height:1.4}
 .price-list{list-style:none;margin:clamp(2rem,4vw,3rem) 0 0;padding:0}
 .price-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem;align-items:start;border-top:1.5px solid var(--line-dark);padding:1.4rem 0 1.5rem}
 .price-list h3{font-size:var(--step-2)}
 .price-list p{margin-top:.5rem;color:#3c4550;max-width:52ch}
 .price-list .amount{font-family:var(--serif);font-size:var(--step-3);line-height:.9;white-space:nowrap;text-align:right}
+.price-list .amt{text-align:right}
+.price-list .split{margin-top:.5rem;font-size:.82rem;color:#3c4550;white-space:nowrap}
 .price-list li:nth-child(1) .amount{color:var(--orange-deep)}
 .price-list li:nth-child(2) .amount{color:var(--purple)}
 .price-list li:nth-child(4) .amount{color:var(--orange-deep)}
@@ -262,7 +266,7 @@ html{scroll-padding-top:5rem}
 .gift{margin-top:clamp(2.2rem,4vw,3rem);background:var(--forest);color:var(--cream);border-radius:1.6rem;padding:clamp(1.4rem,3vw,2.2rem);display:flex;flex-wrap:wrap;gap:1.2rem 2rem;align-items:center;justify-content:space-between}
 .gift h3{font-size:var(--step-2)}
 .gift p{margin-top:.4rem;color:var(--lavender);max-width:46ch}
-@media (max-width:560px){.price-list li{grid-template-columns:1fr}.price-list .amount{text-align:left}}
+@media (max-width:560px){.price-list li{grid-template-columns:1fr}.price-list .amount,.price-list .amt{text-align:left}}
 
 /* ---------- Réserver ---------- */
 .book .grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,6vw,5rem)}
@@ -513,6 +517,7 @@ form .btn[disabled]{opacity:.6;cursor:wait}
           <h3>Le Moulin</h3>
           <p class="when">26 → 28 février</p>
           <p class="label price">Dès 590 € en early bird</p>
+          <p class="split">Paiement en plusieurs fois possible</p>
         </article>
         <article class="place">
           <img src="images/namo.jpg" alt="Le pavillon du Namo Ryokan à la tombée de la nuit, reflété dans le bassin" style="object-position:50% 60%">
@@ -520,6 +525,7 @@ form .btn[disabled]{opacity:.6;cursor:wait}
           <h3>Namo Ryokan</h3>
           <p class="when">22 → 25 avril</p>
           <p class="label price">Dès 790 € en early bird</p>
+          <p class="split">Paiement en plusieurs fois possible</p>
         </article>
       </div>
       <div class="actions">
@@ -533,11 +539,12 @@ form .btn[disabled]{opacity:.6;cursor:wait}
     <div class="wrap">
       <h2 id="tarifs-titre">compose ta saison</h2>
       <p class="intro">À l'unité ou en pack : plus tu t'engages, plus c'est doux.</p>
+      <p class="split-intro">Paiement en plusieurs fois possible.</p>
       <ul class="price-list">
-        <li><div><h3>Ateliers en ligne</h3><p>35 € l'atelier · cycle de 4 ateliers : 120 € · 2 cycles : 225 € · les 12 : 320 €</p></div><p class="amount">35 €</p></li>
-        <li><div><h3>Dimanches Rembobine</h3><p>120 € la journée · 2 Dimanches : 225 € · les 4 : 420 €</p></div><p class="amount">120 €</p></li>
-        <li><div><h3>Le combo</h3><p>1 Dimanche + 1 cycle de 4 ateliers en ligne, au lieu de 240 €</p></div><p class="amount">215 €</p></li>
-        <li><div><h3>Retraites</h3><p>Le Moulin : 590 € en chambre partagée, 850 € en chambre privée. Namo Ryokan : 790 € et 1 050 €. Tarifs early bird.</p></div><p class="amount">dès 590 €</p></li>
+        <li><div><h3>Ateliers en ligne</h3><p>35 € l'atelier · cycle de 4 ateliers : 120 € · 2 cycles : 225 € · les 12 : 320 €</p></div><div class="amt"><p class="amount">35 €</p></div></li>
+        <li><div><h3>Dimanches Rembobine</h3><p>120 € la journée · 2 Dimanches : 225 € · les 4 : 420 €</p></div><div class="amt"><p class="amount">120 €</p></div></li>
+        <li><div><h3>Le combo</h3><p>1 Dimanche + 1 cycle de 4 ateliers en ligne, au lieu de 240 €</p></div><div class="amt"><p class="amount">215 €</p></div></li>
+        <li><div><h3>Retraites</h3><p>Le Moulin : 590 € en chambre partagée, 850 € en chambre privée. Namo Ryokan : 790 € et 1 050 €. Tarifs early bird.</p></div><div class="amt"><p class="amount">dès 590 €</p></div></li>
       </ul>
       <p class="note">Tu es déjà venue à un Dimanche ou à une retraite ? Le Dimanche est à 110 € pour toi (non cumulable avec les packs).</p>
 
